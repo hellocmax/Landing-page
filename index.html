@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CMAX - AI Systems for Builders. Practical workflows and prompts to 10x your output.">
+  <meta name="theme-color" content="#09090b">
+  <title>CMAX — AI Systems for Builders</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #09090b 0%, #1a1a2e 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: linear-gradient(90deg, #00D4FF, #00FFAA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gradient-text-purple {
+      background: linear-gradient(90deg, #a78bfa, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .glow-effect {
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    .slide-in-up {
+      animation: slideInUp 0.6s ease-out;
+    }
+
+    .slide-in-down {
+      animation: slideInDown 0.6s ease-out;
+    }
+
+    .pulse-soft {
+      animation: pulse-soft 2s ease-in-out infinite;
+    }
+
+    /* Smooth Transitions */
+    button, a {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Button Styles */
+    .btn-primary {
+      background: white;
+      color: #09090b;
+      font-weight: 600;
+      border-radius: 1rem;
+      padding: 1rem 2rem;
+      display: inline-block;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #00D4FF, #00FFAA);
+      transition: left 0.3s ease;
+      z-index: -1;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(0, 212, 255, 0.5);
+      font-weight: 600;
+      border-radius: 1rem;
+      padding: 0.875rem 1.75rem;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      border-color: #00D4FF;
+      background: rgba(0, 212, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Card Styles */
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      background: rgba(0, 212, 255, 0.1);
+      border-color: rgba(0, 212, 255, 0.5);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: #1a1a2e;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      padding: 2rem;
+      border-radius: 1.5rem;
+      max-width: 500px;
+      width: 90%;
+      animation: slideInUp 0.3s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .close-btn {
+      float: right;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #00D4FF;
+    }
+
+    .close-btn:hover {
+      color: #00FFAA;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 2rem; }
+      .grid-cols-3 { grid-template-columns: 1fr; }
+      .space-x-8 { gap: 1rem; flex-direction: column; }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #00D4FF;
+      color: #09090b;
+      padding: 8px;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Loading Animation */
+    .loader {
+      border: 4px solid rgba(0, 212, 255, 0.1);
+      border-top: 4px solid #00D4FF;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Form Styles */
+    input, textarea {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #00D4FF;
+      background: rgba(0, 212, 255, 0.1);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+    }
+
+    /* Utility Classes */
+    .text-zinc-400 { color: #a1a1a1; }
+    .text-zinc-500 { color: #71717a; }
+    .text-zinc-800 { color: #27272a; }
+    .border-zinc-800 { border-color: #27272a; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header Navigation -->
+  <header class="border-b border-zinc-800 py-6 sticky top-0 z-50 bg-zinc-950/80 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-6 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-emerald-400 rounded-2xl flex items-center justify-center text-xl font-bold">C</div>
+        <span class="text-2xl font-semibold tracking-tight">CMAX</span>
+      </div>
+      <nav class="hidden md:flex space-x-8 text-sm">
+        <a href="#workflows" class="hover:text-cyan-400 transition">Workflows</a>
+        <a href="#testimonials" class="hover:text-cyan-400 transition">Testimonials</a>
+        <a href="#pricing" class="hover:text-cyan-400 transition">Pricing</a>
+        <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+      </nav>
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" class="md:hidden text-xl" aria-label="Toggle menu">☰</button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-6 py-4 space-y-4">
+      <a href="#workflows" class="block hover:text-cyan-400 transition">Workflows</a>
+      <a href="#testimonials" class="block hover:text-cyan-400 transition">Testimonials</a>
+      <a href="#pricing" class="block hover:text-cyan-400 transition">Pricing</a>
+      <a href="#contact" class="block hover:text-cyan-400 transition">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="max-w-5xl mx-auto px-6 py-24 text-center slide-in-up">
+      <h1 class="text-6xl md:text-7xl font-bold leading-tight mb-6">
+        AI Tools &amp; <span class="gradient-text">Workflows</span><br>that 10x your output
+      </h1>
+      <p class="text-xl text-zinc-400 max-w-2xl mx-auto mb-10">
+        Practical systems for creators and builders. No hype. Daily value.
+      </p>
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <button class="btn-primary" onclick="openModal('promptModal')">Get Free Prompt Pack →</button>
+        <button class="btn-secondary" onclick="scrollTo('workflows')">Explore Workflows</button>
+      </div>
+    </section>
+
+    <!-- Featured Workflows Section -->
+    <section id="workflows" class="max-w-5xl mx-auto px-6 py-24">
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Featured Workflows</h2>
+      <p class="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">Proven systems to streamline your process and maximize productivity</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Workflow Card 1 -->
+        <div class="card slide-in-up" style="animation-delay: 0.1s">
+          <div class="text-4xl mb-4">⚡</div>
+          <h3 class="text-xl font-bold mb-3">Content Creation</h3>
+          <p class="text-zinc-400 mb-4">Generate high-quality content ideas, outlines, and drafts in minutes.</p>
+          <button class="text-cyan-400 hover:text-cyan-300 text-sm font-semibold" onclick="openModal('workflowModal1')">Learn More →</button>
+        </div>
+
+        <!-- Workflow Card 2 -->
+        <div class="card slide-in-up" style="animation-delay: 0.2s">
+          <div class="text-4xl mb-4">🎯</div>
+          <h3 class="text-xl font-bold mb-3">Project Planning</h3>
+          <p class="text-zinc-400 mb-4">Break down complex projects into actionable steps with AI guidance.</p>
+          <button class="text-cyan-400 hover:text-cyan-300 text-sm font-semibold" onclick="openModal('workflowModal2')">Learn More →</button>
+        </div>
+
+        <!-- Workflow Card 3 -->
+        <div class="card slide-in-up" style="animation-delay: 0.3s">
+          <div class="text-4xl mb-4">🚀</div>
+          <h3 class="text-xl font-bold mb-3">Growth Hacking</h3>
+          <p class="text-zinc-400 mb-4">Strategies to scale your audience and impact exponentially.</p>
+          <button class="text-cyan-400 hover:text-cyan-300 text-sm font-semibold" onclick="openModal('workflowModal3')">Learn More →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="max-w-5xl mx-auto px-6 py-24">
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">What Builders Say</h2>
+      <p class="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">Real feedback from creators who've transformed their workflow</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Testimonial 1 -->
+        <div class="card">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-emerald-400 rounded-full flex items-center justify-center text-lg font-bold mr-4">A</div>
+            <div>
+              <p class="font-semibold">Alex Chen</p>
+              <p class="text-sm text-zinc-400">Content Creator</p>
+            </div>
+          </div>
+          <p class="text-zinc-300">"CMAX workflows cut my content creation time by 60%. The prompts are exactly what I needed to 10x my output without sacrificing quality."</p>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="card">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-purple-400 rounded-full flex items-center justify-center text-lg font-bold mr-4">S</div>
+            <div>
+              <p class="font-semibold">Sarah Martinez</p>
+              <p class="text-sm text-zinc-400">SaaS Founder</p>
+            </div>
+          </div>
+          <p class="text-zinc-300">"The project planning system transformed how we manage builds. Our team is now shipping 3x faster and with fewer bottlenecks."</p>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="card">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-400 rounded-full flex items-center justify-center text-lg font-bold mr-4">J</div>
+            <div>
+              <p class="font-semibold">James Park</p>
+              <p class="text-sm text-zinc-400">Growth Manager</p>
+            </div>
+          </div>
+          <p class="text-zinc-300">"The growth hacking templates gave us fresh strategies we'd never considered. Our engagement metrics are through the roof."</p>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="card">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-teal-400 rounded-full flex items-center justify-center text-lg font-bold mr-4">R</div>
+            <div>
+              <p class="font-semibold">Rachel Kim</p>
+              <p class="text-sm text-zinc-400">Product Manager</p>
+            </div>
+          </div>
+          <p class="text-zinc-300">"No fluff, just pure value. These are systems I use daily, and they've become essential to my workflow."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="max-w-5xl mx-auto px-6 py-24">
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Simple Pricing</h2>
+      <p class="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">Choose the plan that works for you. No hidden fees.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Starter Plan -->
+        <div class="card">
+          <h3 class="text-2xl font-bold mb-2">Starter</h3>
+          <p class="text-zinc-400 mb-6">Perfect for individuals</p>
+          <div class="text-4xl font-bold mb-6">
+            $0<span class="text-lg text-zinc-400">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8 text-sm text-zinc-300">
+            <li>✓ 5 Prompt Templates</li>
+            <li>✓ Basic Workflows</li>
+            <li>✓ Community Access</li>
+            <li>✗ Priority Support</li>
+          </ul>
+          <button class="btn-secondary w-full">Get Started</button>
+        </div>
+
+        <!-- Pro Plan (Highlighted) -->
+        <div class="card border-2 border-cyan-400 relative">
+          <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-cyan-400 to-emerald-400 px-4 py-1 rounded-full text-xs font-bold text-black">POPULAR</div>
+          <h3 class="text-2xl font-bold mb-2">Pro</h3>
+          <p class="text-zinc-400 mb-6">For active builders</p>
+          <div class="text-4xl font-bold mb-6">
+            $29<span class="text-lg text-zinc-400">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8 text-sm text-zinc-300">
+            <li>✓ 50+ Prompt Templates</li>
+            <li>✓ Advanced Workflows</li>
+            <li>✓ Priority Support</li>
+            <li>✓ Monthly Updates</li>
+          </ul>
+          <button class="btn-primary w-full" onclick="openModal('checkoutModal')">Subscribe Now</button>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div class="card">
+          <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+          <p class="text-zinc-400 mb-6">For teams & organizations</p>
+          <div class="text-4xl font-bold mb-6">
+            Custom<span class="text-lg text-zinc-400">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8 text-sm text-zinc-300">
+            <li>✓ Unlimited Templates</li>
+            <li>✓ Custom Workflows</li>
+            <li>✓ Dedicated Support</li>
+            <li>✓ API Access</li>
+          </ul>
+          <button class="btn-secondary w-full" onclick="openModal('contactModal')">Contact Sales</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="max-w-3xl mx-auto px-6 py-24">
+      <h2 class="text-4xl font-bold text-center mb-4">Frequently Asked Questions</h2>
+      <p class="text-center text-zinc-400 mb-16">Got questions? We've got answers.</p>
+      
+      <div class="space-y-6">
+        <!-- FAQ Item 1 -->
+        <div class="card">
+          <button class="w-full text-left font-semibold flex justify-between items-center" onclick="toggleFAQ(this)">
+            <span>Can I use CMAX for commercial projects?</span>
+            <span class="text-cyan-400">+</span>
+          </button>
+          <p class="text-zinc-400 mt-3 hidden">Yes! All CMAX workflows and prompts can be used for commercial projects. We encourage you to build with them.</p>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="card">
+          <button class="w-full text-left font-semibold flex justify-between items-center" onclick="toggleFAQ(this)">
+            <span>Do you offer refunds?</span>
+            <span class="text-cyan-400">+</span>
+          </button>
+          <p class="text-zinc-400 mt-3 hidden">We offer a 30-day money-back guarantee. If you're not satisfied, we'll refund you in full.</p>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="card">
+          <button class="w-full text-left font-semibold flex justify-between items-center" onclick="toggleFAQ(this)">
+            <span>How often are new workflows added?</span>
+            <span class="text-cyan-400">+</span>
+          </button>
+          <p class="text-zinc-400 mt-3 hidden">We add new workflows weekly based on community feedback and emerging trends. Pro members get access to all updates automatically.</p>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="card">
+          <button class="w-full text-left font-semibold flex justify-between items-center" onclick="toggleFAQ(this)">
+            <span>Can I cancel my subscription anytime?</span>
+            <span class="text-cyan-400">+</span>
+          </button>
+          <p class="text-zinc-400 mt-3 hidden">Absolutely. Cancel anytime with no questions asked. You'll retain access until the end of your billing period.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="max-w-5xl mx-auto px-6 py-24 text-center">
+      <div class="card border-2 border-cyan-400">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to 10x Your Output?</h2>
+        <p class="text-zinc-400 mb-8 max-w-2xl mx-auto">Join thousands of builders using CMAX to create more, faster.</p>
+        <div class="flex flex-col md:flex-row gap-4 justify-center">
+          <button class="btn-primary" onclick="openModal('promptModal')">Get Free Prompts</button>
+          <button class="btn-secondary" onclick="openModal('checkoutModal')">Start Free Trial</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 py-12">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-emerald-400 rounded-xl flex items-center justify-center text-lg font-bold">C</div>
+            <span class="font-semibold">CMAX</span>
+          </div>
+          <p class="text-sm text-zinc-500">AI Systems for Builders</p>
+        </div>
+        <div>
+          <p class="font-semibold mb-4">Product</p>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            <li><a href="#workflows" class="hover:text-cyan-400">Workflows</a></li>
+            <li><a href="#pricing" class="hover:text-cyan-400">Pricing</a></li>
+            <li><a href="#" class="hover:text-cyan-400">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold mb-4">Company</p>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            <li><a href="#" class="hover:text-cyan-400">About</a></li>
+            <li><a href="#" class="hover:text-cyan-400">Contact</a></li>
+            <li><a href="#" class="hover:text-cyan-400">Privacy</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold mb-4">Follow</p>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            <li><a href="#" class="hover:text-cyan-400">Twitter</a></li>
+            <li><a href="#" class="hover:text-cyan-400">LinkedIn</a></li>
+            <li><a href="#" class="hover:text-cyan-400">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-zinc-800 pt-8 text-center text-sm text-zinc-500">
+        <p>© 2026 CMAX • Faceless AI Systems • All rights reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  
+  <!-- Prompt Modal -->
+  <div id="promptModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('promptModal')">&times;</span>
+      <h2 class="text-2xl font-bold mb-4">Get Your Free Prompt Pack</h2>
+      <p class="text-zinc-400 mb-6">50+ tested prompts to kickstart your AI workflows</p>
+      <form id="promptForm" onsubmit="handleFormSubmit(event, 'promptForm')">
+        <input type="email" placeholder="Enter your email" required aria-label="Email address" class="w-full mb-4">
+        <input type="text" placeholder="Your name" required aria-label="Your name" class="w-full mb-4">
+        <button type="submit" class="btn-primary w-full">Send Free Prompts →</button>
+      </form>
+      <p class="text-xs text-zinc-500 mt-4">We'll never spam you. Unsubscribe anytime.</p>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('checkoutModal')">&times;</span>
+      <h2 class="text-2xl font-bold mb-4">Start Your Pro Membership</h2>
+      <p class="text-zinc-400 mb-6">$29/month. Cancel anytime.</p>
+      <form id="checkoutForm" onsubmit="handleFormSubmit(event, 'checkoutForm')">
+        <input type="email" placeholder="Email" required aria-label="Email" class="w-full mb-4">
+        <input type="text" placeholder="Full Name" required aria-label="Full name" class="w-full mb-4">
+        <input type="text" placeholder="Card Number" required aria-label="Card number" class="w-full mb-4">
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <input type="text" placeholder="MM/YY" required aria-label="Expiry date" class="w-full">
+          <input type="text" placeholder="CVC" required aria-label="CVC" class="w-full">
+        </div>
+        <button type="submit" class="btn-primary w-full">Subscribe Now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('contactModal')">&times;</span>
+      <h2 class="text-2xl font-bold mb-4">Contact Sales</h2>
+      <p class="text-zinc-400 mb-6">We'll get back to you within 24 hours</p>
+      <form id="contactForm" onsubmit="handleFormSubmit(event, 'contactForm')">
+        <input type="text" placeholder="Company Name" required aria-label="Company name" class="w-full mb-4">
+        <input type="email" placeholder="Email" required aria-label="Email" class="w-full mb-4">
+        <input type="tel" placeholder="Phone" required aria-label="Phone" class="w-full mb-4">
+        <textarea placeholder="Tell us about your needs" rows="4" required aria-label="Message" class="w-full mb-4"></textarea>
+        <button type="submit" class="btn-primary w-full">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Workflow Detail Modals -->
+  <div id="workflowModal1" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('workflowModal1')">&times;</span>
+      <h2 class="text-2xl font-bold mb-4">⚡ Content Creation Workflow</h2>
+      <p class="text-zinc-400 mb-4">This workflow helps you:</p>
+      <ul class="space-y-2 text-zinc-300 mb-6">
+        <li>✓ Generate content ideas in seconds</li>
+        <li>✓ Create comprehensive outlines</li>
+        <li>✓ Produce first drafts automatically</li>
+        <li>✓ Optimize for your audience</li>
+      </ul>
+      <button class="btn-primary w-full" onclick="closeModal('workflowModal1')">Get Access Now</button>
+    </div>
+  </div>
+
+  <div id="workflowModal2" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('workflowModal2')">&times;</span>
+      <h2 class="text-2xl font-bold mb-4">🎯 Project Planning Workflow</h2>
+      <p class="text-zinc-400 mb-4">This workflow helps you:</p>
+      <ul class="space-y-2 text-zinc-300 mb-6">
+        <li>✓ Break down complex projects</li>
+        <li>✓ Create realistic timelines</li>
+        <li>✓ Identify key milestones</li>
+        <li>✓ Manage team dependencies</li>
+      </ul>
+      <button class="btn-primary w-full" onclick="closeModal('workflowModal2')">Get Access Now</button>
+    </div>
+  </div>
+
+  <div id="workflowModal3" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('workflowModal3')">&times;</span>
+      <h2 class="text-2xl font-bold mb-4">🚀 Growth Hacking Workflow</h2>
+      <p class="text-zinc-400 mb-4">This workflow helps you:</p>
+      <ul class="space-y-2 text-zinc-300 mb-6">
+        <li>✓ Identify growth opportunities</li>
+        <li>✓ Test viral strategies</li>
+        <li>✓ Analyze competitor tactics</li>
+        <li>✓ Scale what works</li>
+      </ul>
+      <button class="btn-primary w-full" onclick="closeModal('workflowModal3')">Get Access Now</button>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Close mobile menu when link is clicked
+    const mobileLinks = mobileMenu ? mobileMenu.querySelectorAll('a') : [];
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Modal Functions
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Close modal when clicking outside
+    window.addEventListener('click', (event) => {
+      if (event.target.classList.contains('modal')) {
+        event.target.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    // Form Submission
+    function handleFormSubmit(event, formId) {
+      event.preventDefault();
+      const form = document.getElementById(formId);
+      const formData = new FormData(form);
+      
+      // Simulate form submission
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Processing...';
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        submitBtn.textContent = '✓ Success!';
+        submitBtn.style.background = '#00FFAA';
+        submitBtn.style.color = '#09090b';
+        
+        setTimeout(() => {
+          const modalId = form.closest('.modal-content').parentElement.id;
+          closeModal(modalId);
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+          submitBtn.style.background = '';
+          submitBtn.style.color = '';
+          form.reset();
+        }, 1500);
+      }, 1000);
+    }
+
+    // Smooth Scroll Helper
+    function scrollTo(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // FAQ Toggle
+    function toggleFAQ(button) {
+      const answer = button.nextElementSibling;
+      const isHidden = answer.classList.contains('hidden');
+      
+      // Close all other FAQs
+      document.querySelectorAll('.card p').forEach(p => {
+        if (p !== answer) {
+          p.classList.add('hidden');
+          p.previousElementSibling.querySelector('.text-cyan-400').textContent = '+';
+        }
+      });
+
+      // Toggle current
+      if (isHidden) {
+        answer.classList.remove('hidden');
+        button.querySelector('.text-cyan-400').textContent = '−';
+      } else {
+        answer.classList.add('hidden');
+        button.querySelector('.text-cyan-400').textContent = '+';
+      }
+    }
+
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all cards
+    document.querySelectorAll('.card').forEach(card => {
+      observer.observe(card);
+    });
+
+    // Add keyboard support for modals
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        document.querySelectorAll('.modal.active').forEach(modal => {
+          modal.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        });
+      }
+    });
+
+    // Accessibility: Ensure all interactive elements are keyboard accessible
+    document.querySelectorAll('button, a').forEach(element => {
+      if (!element.hasAttribute('role') && element.tagName !== 'A') {
+        element.setAttribute('role', 'button');
+      }
+    });
+
+    console.log('CMAX Landing Page loaded successfully ✨');
+  </script>
+</body>
+</html>
